@@ -1,307 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A portfolio site for Web Developer, Cloud Enthusiastic and Data Scientists">
-    <meta name="robots" content="index, follow" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@100;300&family=Dancing+Script:wght@500&family=Poppins:wght@200&display=swap" rel="stylesheet"> 
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/>
-    <link rel="icon" href="./Images/icon.png">
-    <link rel="stylesheet" href="./CSS/stlyes.css">
-    <script src="./JavaScript/main.js"></script>
-    
-    <script>
-      function nameFun() {
-        var x = document.getElementById("name");
-        x.classList.add("not-empty"); 
-      }
-      function emailFun() {
-        var x = document.getElementById("email");
-        x.classList.add("not-empty"); 
-      }
-      function msgFun() {
-        var x = document.getElementById("message");
-        x.classList.add("not-empty"); 
-      }
-    </script>
-    <title>Arslan Ali</title>
-</head>
-<body>
-    
-    <header>
-        <nav id="navbar-desktop">
-            <div class="logo">
-                <img src="./Images/icon.png" width="35" height="30" alt="A logo"/>
-                <h1>Arslan</h1>
-            </div>        
-            <div class="navlinks-desktop">
-                    <a href="#welcome-section"><span class="list">01.</span>About</a>
-                    <a href="#works"><span class="list">02.</span>Experience</a>
-                    <a href="#projects"><span class="list">03.</span>Works</a>
-                    <a href="#certification"><span class="list">04.</span>Credentails</a>
-                    <a href="#contact"><span class="list">05.</span>Contact</a>
-            </div>
-            <div class="nav-but-wrap">
-                <label for="check" class="menu-icon hover-target">
-                    <input type="checkbox" id="check" onclick="hamburgerMenu();"/> 
-                    <span class="menu-icon__line menu-icon__line-left"></span>
-                    <span class="menu-icon__line"></span>
-                    <span class="menu-icon__line menu-icon__line-right"></span>
-                </label>					
-            </div>
-            <div id="navbar-moblie" class="blur" style="width: 0;">
-                <aside>
-                    <nav>
-                        <div class="navlinks-mobile">
-                            <ul>
-                                
-                                <li><span class="list">01.<br></span><a href="#welcome-section" onclick="hamburgerMenu();">About</a></li>
-                                <li><span class="list">02.<br></span><a href="#works" onclick="hamburgerMenu();">Experience</a></li>
-                                <li><span class="list">03.<br></span><a href="#projects" onclick="hamburgerMenu();">works</a></li>
-                                <li><span class="list">04.<br></span><a href="#certification" onclick="hamburgerMenu();">Credentails</a></li>
-                                <li><span class="list">05.<br></span><a href="#contact" onclick="hamburgerMenu();">Contact</a></li>
-                            </ul>
-                        </div>
-                    </nav>
-                </aside>
-            </div>
-        </nav>
-    </header>
-    <div id="overlay" onmousedown="off();" ontouchmove="off();"></div>
-    <div class="social-div side-social">
-        <a href="https://github.com/arsxlanali" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-        <a href="https://twitter.com/arsxlanali" target="_blank"><i class="fab fa-twitter fa-lg"></i></a>
-        <a href="https://codepen.io/arsxlanali" target="_blank"><i class="fab fa-codepen fa-lg"></i></a>
-        <a href="https://www.linkedin.com/in/arsxlanali" target="_blank"><i class="fab fa-linkedin fa-lg"></i></a>
-    </div>
-    <div class="email side-social"><a href="mailto:arsxlanali@gmail.com">arsxlanali@gmail.com</a></div>
-    <main>
-        <section id="welcome-section">
-            <div class="text-container">
-                <div>
-                    <h1>Hi my name is,</h1>
-                    <h2>Arslan Ali</h2>
-                    <h3>I am a Web Developer</h3>
-                    <p>A tech person keen on Web Development, Cloud Computing and Data Science, my primary objective is to leave a creative impact on my work in the area of Web Development focused on the frontend development.</p>
-                    <a href="mailto:arsxlanali@gmail.com" class="btn">
-                        <svg>
-                          <rect x="0" y="0" fill="none" width="100%" height="100%"/>
-                        </svg>
-                       Get In Touch
-                      </a>
-                </div> 
-            </div>
-            <div class="img-container">
-            </div>
-        </section>
-        <section id="works" >
-            <h3><span class="list">02.</span> Things I've Built<div class="line"></div></h3>
-            <div class="work w1">
-                <img src="./Images/p1.png" alt="Easy Bank Landing Page" onclick="location.href='https://arsxlanali.github.io/Easy-Bank-Landing-Page/'" style="cursor: pointer;"/>
-                <div>
-                    <h5>Web works</h5>
-                    <h4>Easy Bank Landing Page</h4>
-                    <p class="description">This project is a challenge from the frontendmentor, which is to create the project as close as possible to prototypes.</p>
-                    <p class="technology"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-                    <a href="https://github.com/arsxlanali/Easy-Bank-Landing-Page/" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                </div>
-            </div>
-            <div class="work w2">
-                
-                <div>
-                    <h5>Web works</h5>
-                    <h4>Landing Page</h4>
-                    <p class="description">This project is a challenge from the frontendmentor, which is to create the project as close as possible to prototypes.</p>
-                    <p class="technology"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-                    <a href="https://github.com/arsxlanali/Landing-Page" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                </div>
-                <img src="./Images/p2.png" alt="work Image" onclick="location.href='https://arsxlanali.github.io/Landing-Page/'" style="cursor: pointer;"/>
-            </div>
-            <div class="work w1">
-                <img src="./Images/p3.jpg" alt="work Image" onclick="location.href='https://arsxlanali.github.io/Survey-Form/'" style="cursor: pointer;"/>
-                <div>
-                    <h5>Web works</h5>
-                    <h4>Survery Form</h4>
-                    <p class="description">This project is the FreeCodeCamp challenge of designing the documentation page using HTML, CSS & JavaScript. </p>
-                    <p class="technology"><span>HTML</span><span>CSS</span></p>
-                    <a href="https://github.com/arsxlanali/Survey-Form/" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                </div>
-            </div>
-        </section>
-        <section id="projects">
-            <h3><div class="line"></div><span class="list">03.</span>Others Projects <div class="line"></div></h3>
-            <div>
-                <div class="grid-item">
-                    <div class="project-icon">
-                        <a href="https://github.com/arsxlanali/Malware-Detection" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                        <i class="far fa-folder"></i>
-                    </div>
-                    <div class="project-details">
-                        <h5>Malware Detection</h5>
-                        <p>This project uses Data Science techniques to classify the infected files and benign files using their PE header.</p>
-                        <p><span>Python</span><span>Sklearn</span><span>Pandas</span></p>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <div class="project-icon">
-                        <a href="https://github.com/arsxlanali/Mushroom-Classification" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                        <i class="far fa-folder"></i>
-                    </div>
-                    <div class="project-details">
-                        <h5>Mushroom Classification</h5>
-                        <p>This is a Data Analytic project in which classifies the mushroom with respect to edibility using the NaievBays algorithm.</p>
-                        <p><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <div class="project-icon">
-                        <a href="https://github.com/arsxlanali/BakeryManagementSystem" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                        <i class="far fa-folder"></i>
-                    </div>
-                    <div class="project-details">
-                        <h5>Bakery Management System</h5>
-                        <p>A DBMS project with frontend built in C# Windows Form and with backend connectivity with MySQL.</p>
-                        <p><span>C#</span><span>Windows Forms</span><span>MySQL</span></p>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <div class="project-icon">
-                        <a href="https://github.com/arsxlanali/Bird-Classification" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                        <i class="far fa-folder"></i>
-                    </div>
-                    <div class="project-details">
-                        <h5>Birds Classification</h5>
-                        <p>A single module of the FYP project classifies the birds using TensorFlow deep learning model in the Streamlit app.</p>
-                        <p><span>Python</span><span>Tensorflow</span><span>Streamlit</span></p>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <div class="project-icon">
-                        <a href="https://github.com/arsxlanali/Realtime-Number-Plate-Recognition" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                        <i class="far fa-folder"></i>
-                    </div>
-                    <div class="project-details">
-                        <h5>Number Plate Reconginition</h5>
-                        <p>This project contains the code for real-time detection and recognition of number plates using TensorFlow.</p>
-                        <p><span>Python</span><span>Tensorflow</span><span>OpenCV</span></p>
-                    </div>
-                </div>
-                <div class="grid-item">
-                    <div class="project-icon">
-                        <a href="https://github.com/arsxlanali/StudentPortal" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                        <i class="far fa-folder"></i>
-                    </div>
-                    <div class="project-details">
-                        <h5>Student Portal</h5>
-                        <p>A console-based program in c language which uses the text file as a database to perform every functionality.</p>
-                        <p><span>C</span><span>Txt File</span></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section id="certification">
-          <h3><div class="line"></div><span class="list">03.</span> Credentails <div class="line"></div></h3>
-            <div class="slider">
-                <input type="radio" name="testimonial" id="t-1" />
-                <input type="radio" name="testimonial" id="t-2" />
-                <input type="radio" name="testimonial" id="t-3" checked />
-                <input type="radio" name="testimonial" id="t-4" />
-                <input type="radio" name="testimonial" id="t-5" />
-                <div class="testimonials mb-8">
-                  <label class="item" for="t-1">
-                    <div class="mycard">
-                      <p class="cardtitle">Microsoft</p>
-                      <div>
-                        <img src="./Images/1.png" alt="nivel5" class="cardimg" />
-                      </div>
-                      <div>
-                        <p class="carddescription">MTA: Introduction to Programming Using Python - Certified 2021</p>
-                      </div>
-                    </div>
-                  </label>
-                  <label class="item" for="t-2">
-                    <div class="mycard">
-                      <p class="cardtitle">IBM</p>
-                      <div>
-                        <img src="./Images/2.png" alt="nivel5" class="cardimg" />
-                      </div>
-                      <div>
-                        <p class="carddescription">Data Science Professional Certificate</p>
-                      </div>
-                    </div>
-                  </label>
-                  <label class="item" for="t-3">
-                    <div class="mycard">
-                      <p class="cardtitle">Microsoft</p>
-                      <div>
-                        <img src="./Images/3.png" alt="nivel5" class="cardimg" />
-                      </div>
-                      <div>
-                        <p class="carddescription">Microsoft Certified: Azure Fundamentals</p>
-                      </div>
-                    </div>
-                  </label>
-                  <label class="item" for="t-4">
-                    <div class="mycard">
-                      <p class="cardtitle">IBM</p>
-                      <div>
-                        <img src="./Images/4.png" alt="nivel5" class="cardimg" />
-                      </div>
-                      <div>
-                        <p class="carddescription">Applied Data Science Specialization</p>
-                      </div>
-                    </div>
-                  </label>
-                  <label class="item" for="t-5">
-                    <div class="mycard">
-                      <p class="cardtitle">IBM</p>
-                      <div>
-                        <img src="./Images/5.png" alt="nivel5" class="cardimg" />
-                      </div>
-                      <div>
-                        <p class="carddescription">Applied Data Science Capstone</p>
-                      </div>
-                    </div>
-                  </label>
-                </div>
-                <div class="dots">
-                  <label for="t-1"></label>
-                  <label for="t-2"></label>
-                  <label for="t-3"></label>
-                  <label for="t-4"></label>
-                  <label for="t-5"></label>
-                </div>
-            </div>
-          </section>
-          <section id="contact">
-            <h3><div class="line"></div><span class="list">05.</span>Contact <div class="line"></div></h3>
-            <div class="get-in-touch">
-              <h1 class="title">Get in touch</h1>
-              <form class="contact-form row">
-                 <div class="form-field col x-50">
-                    <input id="name" class="input-text js-input" type="text" onfocus="nameFun()" required>
-                    <label class="label" for="name">Name</label>
-                 </div>
-                 <div class="form-field col x-50">
-                    <input id="email" class="input-text js-input" type="email" onfocus="emailFun()" required>
-                    <label class="label" for="email">E-mail</label>
-                 </div>
-                 <div class="form-field col x-100">
-                    <input id="message" class="input-text js-input" type="text" onfocus="msgFun()" required>
-                    <label class="label" for="message">Message</label>
-                 </div>
-                 <div class="form-field col x-100 align-center">
-                    <input class="submit-btn" type="submit" value="Submit">
-                 </div>
-              </form>
-            </div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arslan Ali, full-stack engineer</title><meta name="description" content="Arslan Ali is a full-stack engineer in Lahore, Pakistan who builds AI agents and the products around them."><meta name="theme-color" content="#0b0c0b">
+<link rel="icon" href="icon.svg"><link rel="preload" href="fonts/geologica.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><script>document.documentElement.classList.add('js')</script></head>
+<body class="home" style="--glow:#25b290;--tint:#95e4d1"><a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="me" href="index.html">Arslan Ali</a><nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#work">Projects</a><a href="index.html#writing">Writing</a><a href="index.html#contact">Contact</a></nav></header>
+<div class="desk"><main id="main" class="hi" data-keys=""><p class="hello">Hi, I’m</p><h1>Arslan Ali</h1><p class="what1">I build <b>AI agents</b> and the <span class="nb">full-stack</span> products around them.</p><p class="what2">I’m an engineer in Lahore, Pakistan. I work with LLMs, RAG and agents that use tools.</p><p class="social"><a href="https://github.com/arsxlanali">GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="https://www.linkedin.com/in/arsxlanali">LinkedIn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="https://dev.to/arsxlanali">DEV <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="mailto:arsxlanali@gmail.com">Email</a></p></main>
+<div class="pad"><canvas aria-hidden="true"></canvas><p>Each key is a project. <span class="mouse">Click one, or type its letter and press Enter.</span><span class="finger">Tap one.</span></p></div>
+<div class="page">
+<section id="about" data-keys="tarn levelnine-gpt kscope adeptflows"><h2>About me</h2><p class="first">I’ve been building with AI since 2023: first chatbots and assistants, then RAG, and now agents that research, use tools and finish a job.</p><p>At Tarn I worked on Python agents that research companies and return structured results to the product. Before that I worked on AI assistants for insurance and cloud security.</p><p>I’ve written software for a living since February 2022. I started at The Dev Corporate, on a German insurance site and a product that turns life stories into printed books.</p><p>Then I moved to cloud security at Kscope. After that I was the founding engineer at Tarn, where I built the first version alone. Its demo won the first client.</p><p>Around the AI, I build the rest of the product in TypeScript, React and Node.js, with Go for some services. I also build with AI coding agents and review what they write.</p><p>I studied computer science at COMSATS University Islamabad.</p></section>
 
-          </div>
-          </section>
-    </main>
-</body>
-</html>
+<section id="stack" class="tech" data-keys="tarn levelnine-gpt kscope adeptflows"><h2>What I work with</h2><dl class="lead1"><dt>AI</dt><dd><a href="work/tarn.html" data-hover="tarn" aria-label="AI agents, used in Tarn">AI agents</a><a href="work/tarn.html" data-hover="tarn levelnine-gpt kscope adeptflows" aria-label="LLMs, used in Tarn">LLMs</a><a href="work/tarn.html" data-hover="tarn levelnine-gpt" aria-label="RAG, used in Tarn">RAG</a><a href="work/tarn.html" data-hover="tarn" aria-label="Tool use, used in Tarn">Tool use</a><a href="work/tarn.html" data-hover="tarn" aria-label="Structured output, used in Tarn">Structured output</a><a href="work/tarn.html" data-hover="tarn" aria-label="Google ADK, used in Tarn">Google ADK</a><a href="work/tarn.html" data-hover="tarn" aria-label="Gemini, used in Tarn">Gemini</a><a href="work/levelnine-gpt.html" data-hover="levelnine-gpt" aria-label="OpenAI GPT-4, used in LevelNine GPT">OpenAI GPT-4</a><a href="work/tarn.html" data-hover="tarn" aria-label="Document AI and OCR, used in Tarn">Document AI and OCR</a><a href="work/lendloop.html" data-hover="lendloop" aria-label="n8n, used in LendLoop">n8n</a><a href="work/lendloop.html" data-hover="lendloop" aria-label="Claude Code, used in LendLoop">Claude Code</a></dd></dl><dl><dt>Languages</dt><dd><a href="work/tarn.html" data-hover="tarn kscope lendloop insurance-online kien levelnine-gpt the-life-script kfzonline adeptflows nternow" aria-label="TypeScript, used in Tarn">TypeScript</a><a href="work/tarn.html" data-hover="tarn wanaware" aria-label="Python, used in Tarn">Python</a><a href="work/wanaware.html" data-hover="wanaware" aria-label="Go, used in WanAware">Go</a></dd><dt>Front end</dt><dd><a href="work/tarn.html" data-hover="tarn kscope insurance-online kfzonline adeptflows nternow calder-capital" aria-label="React, used in Tarn">React</a><a href="work/lendloop.html" data-hover="lendloop kien levelnine-gpt the-life-script cluey sppc-job-portal" aria-label="Next.js, used in LendLoop">Next.js</a><a href="work/insurance-online.html" data-hover="insurance-online kfzonline nternow" aria-label="Redux, used in Insurance-Online">Redux</a><a href="work/kien.html" data-hover="kien" aria-label="Tailwind CSS, used in KIEN">Tailwind CSS</a><a href="work/insurance-online.html" data-hover="insurance-online levelnine-gpt sppc-job-portal" aria-label="Material UI, used in Insurance-Online">Material UI</a><a href="work/kien.html" data-hover="kien" aria-label="GSAP, used in KIEN">GSAP</a><a href="work/the-life-script.html" data-hover="the-life-script" aria-label="D3, used in The Life Script">D3</a></dd><dt>Back end</dt><dd><a href="work/tarn.html" data-hover="tarn kscope insurance-online kfzonline cluey fearless-trails" aria-label="Node.js, used in Tarn">Node.js</a><a href="work/nternow.html" data-hover="nternow" aria-label="NestJS, used in NterNow">NestJS</a><a href="work/wanaware.html" data-hover="wanaware kscope" aria-label="GraphQL, used in WanAware">GraphQL</a><a href="work/cluey.html" data-hover="cluey" aria-label="MySQL, used in Cluey">MySQL</a><a href="work/lendloop.html" data-hover="lendloop" aria-label="Convex, used in LendLoop">Convex</a></dd><dt>Cloud and tests</dt><dd><a href="work/tarn.html" data-hover="tarn" aria-label="Google Cloud, used in Tarn">Google Cloud</a><a href="work/kscope.html" data-hover="kscope" aria-label="AWS, used in Kscope">AWS</a><a href="work/kfzonline.html" data-hover="kfzonline" aria-label="Amazon SQS, used in kfzOnline">Amazon SQS</a><a href="work/wanaware.html" data-hover="wanaware" aria-label="GitHub Actions, used in WanAware">GitHub Actions</a><a href="work/wanaware.html" data-hover="wanaware" aria-label="pytest, used in WanAware">pytest</a></dd></dl><p class="note">Each one opens a project that used it.</p></section>
+
+<section id="experience" class="jobs"><h2>Where I’ve worked</h2><ol><li data-keys="wanaware"><p class="w">March to September 2026</p><div><h3>Software Engineer, WanAware</h3><p>Go services, GraphQL, access rules and the tests that check the services together. I also built a Slack bot that reports failed test runs and tags the right teammate.</p></div></li><li data-keys="tarn"><p class="w">From March 2025</p><div><h3>Founding Engineer, Tarn</h3><p>I built the first version on my own in eight weeks. Its demo won the first client. Other developers joined about six months later.</p></div></li><li data-keys="kscope"><p class="w">February 2024 to March 2025</p><div><h3>Full-Stack Engineer, Integriti / Kscope AI</h3><p>Dashboards, reusable interface parts, permissions and slow-page investigations for a cloud-security product.</p></div></li><li data-keys="insurance-online the-life-script"><p class="w">February 2022 to March 2024</p><div><h3>Full-Stack Developer, The Dev Corporate</h3><p>Insurance-Online, a German insurance site that several insurers use under their own brand, and The Life Script, a book product I co-built.</p></div></li></ol></section>
+
+<section id="work" class="built"><h2>Things I’ve built</h2><article data-keys="tarn" style="--glow:#25b290;--tint:#95e4d1"><div class="screen"><video muted loop playsinline preload="none" data-at="0.15" poster="media/tarn/poster.jpg" aria-label="Tarn walkthrough"><source src="media/tarn/clip.mp4" type="video/mp4"></video><button class="vid" type="button" aria-label="Play the Tarn video"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div><h3><a href="work/tarn.html">Tarn</a></h3><p class="w">Founding engineer, with the Tarn team. From March 2025.</p><p>I built the first version on my own in eight weeks. Some UK companies only list their shareholders in scanned PDFs, so I wrote a step that reads the scans too.</p><p class="tools">React, TypeScript, Node.js, Python, Google Cloud</p><p class="links"><a href="work/tarn.html" aria-label="Read more about Tarn">Read more <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></article>
+<article data-keys="wanaware" style="--glow:#3173a6;--tint:#98c2e1"><div class="screen"><video muted loop playsinline preload="none" data-at="0.15" poster="media/wanaware/poster.jpg" aria-label="WanAware walkthrough"><source src="media/wanaware/clip.mp4" type="video/mp4"></video><button class="vid" type="button" aria-label="Play the WanAware video"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div><h3><a href="work/wanaware.html">WanAware</a></h3><p class="w">Software engineer, in a team. March to September 2026.</p><p>Our test suites shared one login code and kept locking each other out. I added a step that logs in first and shares the result, so now they all run at once.</p><p class="tools">Go, GraphQL, Python, pytest, GitHub Actions</p><p class="links"><a href="work/wanaware.html" aria-label="Read more about WanAware">Read more <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></article>
+<article data-keys="kscope" style="--glow:#c15c15;--tint:#e4b695"><div class="screen"><video muted loop playsinline preload="none" data-at="0.15" poster="media/kscope/poster.jpg" aria-label="Kscope walkthrough"><source src="media/kscope/clip.mp4" type="video/mp4"></video><button class="vid" type="button" aria-label="Play the Kscope video"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div><h3><a href="work/kscope.html">Kscope</a></h3><p class="w">Full-stack engineer, in a team. February 2024 to March 2025.</p><p>I worked on the assistant that answers security questions, and the dashboards other parts of the product reuse. I also traced slow pages back to the database and API calls behind them.</p><p class="tools">React, TypeScript, Node.js, GraphQL, AWS</p><p class="links"><a href="work/kscope.html" aria-label="Read more about Kscope">Read more <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></article>
+<article data-keys="lendloop" style="--glow:#89a333;--tint:#cfdf9a"><div class="screen"><video muted loop playsinline preload="none" data-at="0.22" poster="media/lendloop/poster.jpg" aria-label="LendLoop walkthrough"><source src="media/lendloop/clip.mp4" type="video/mp4"></video><button class="vid" type="button" aria-label="Play the LendLoop video"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div><h3><a href="work/lendloop.html">LendLoop</a></h3><p class="w">Solo take-home project. November 2026.</p><p>A take-home project I built alone. Two neighbours can ask for the same tent, so approving one request declines the other and tells them straight away.</p><p class="tools">Next.js, TypeScript, Convex, Clerk, n8n</p><p class="links"><a href="work/lendloop.html" aria-label="Read more about LendLoop">Read more <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://github.com/arsxlanali/lendloop-fluence">Code <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a href="https://lendloop-fluence.vercel.app">Live site <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p></article>
+<article data-keys="insurance-online" style="--glow:#1bbc6f;--tint:#95e4bf"><div class="screen"><video muted loop playsinline preload="none" data-at="0.22" poster="media/insurance-online/poster.jpg" aria-label="Insurance-Online walkthrough"><source src="media/insurance-online/clip.mp4" type="video/mp4"></video><button class="vid" type="button" aria-label="Play the Insurance-Online video"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div><h3><a href="work/insurance-online.html">Insurance-Online</a></h3><p class="w">Main developer, in a team. February 2023 to January 2024.</p><p>Every insurer wanted something different. I turned the differences into settings, so one site serves them all.</p><p class="tools">React, TypeScript, Redux, Material UI, Node.js</p><p class="links"><a href="work/insurance-online.html" aria-label="Read more about Insurance-Online">Read more <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="https://insurances-online.levelnine.biz">Live site <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></p></article>
+<article data-keys="kien" style="--glow:#aec115;--tint:#dce495"><div class="screen"><video muted loop playsinline preload="none" data-at="0.3" poster="media/kien/poster.jpg" aria-label="KIEN walkthrough"><source src="media/kien/clip.mp4" type="video/mp4"></video><button class="vid" type="button" aria-label="Play the KIEN video"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div><h3><a href="work/kien.html">KIEN</a></h3><p class="w">Front-end developer. September to October 2023.</p><p>The whole homepage runs on one GSAP timeline tied to the scroll bar. Scroll back up and everything plays in reverse.</p><p class="tools">Next.js, TypeScript, Tailwind CSS, GSAP</p><p class="links"><a href="work/kien.html" aria-label="Read more about KIEN">Read more <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p></article>
+<div class="all"><button type="button" class="btn line" aria-expanded="true" aria-controls="drawer"><span>Hide the list</span></button><div class="drawer" id="drawer"><div><ul><li style="--glow:#25b290;--tint:#95e4d1;--i:0" data-hover="tarn"><a href="work/tarn.html"><b>Tarn</b><span class="what">Can you trust this company?</span></a></li><li style="--glow:#3173a6;--tint:#98c2e1;--i:1" data-hover="wanaware"><a href="work/wanaware.html"><b>WanAware</b><span class="what">Everything a company runs, in one list</span></a></li><li style="--glow:#c15c15;--tint:#e4b695;--i:2" data-hover="kscope"><a href="work/kscope.html"><b>Kscope</b><span class="what">What's at risk in your cloud?</span></a></li><li style="--glow:#89a333;--tint:#cfdf9a;--i:3" data-hover="lendloop"><a href="work/lendloop.html"><b>LendLoop</b><span class="what">Borrow what you need, lend what you don't</span></a></li><li style="--glow:#1bbc6f;--tint:#95e4bf;--i:4" data-hover="insurance-online"><a href="work/insurance-online.html"><b>Insurance-Online</b><span class="what">Health cover, from quote to order</span></a></li><li style="--glow:#aec115;--tint:#dce495;--i:5" data-hover="kien"><a href="work/kien.html"><b>KIEN</b><span class="what">A travel site that plays as one long scroll</span></a></li><li style="--glow:#6da136;--tint:#bede9c;--i:6" data-hover="levelnine-gpt"><a href="work/levelnine-gpt.html"><b>LevelNine GPT</b><span class="what">An insurance chatbot that shows its source</span></a></li><li style="--glow:#29ad96;--tint:#95e4d6;--i:7" data-hover="the-life-script"><a href="work/the-life-script.html"><b>The Life Script</b><span class="what">Your life story, written as a book</span></a></li><li style="--glow:#2a74ad;--tint:#95c2e4;--i:8" data-hover="kfzonline"><a href="work/kfzonline.html"><b>kfzOnline</b><span class="what">Compare car insurance and apply online</span></a></li><li style="--glow:#1577c1;--tint:#95c2e4;--i:9" data-hover="adeptflows"><a href="work/adeptflows.html"><b>AdeptFlows</b><span class="what">Ask a question, get a flowchart</span></a></li><li style="--glow:#36a188;--tint:#9cdecf;--i:10" data-hover="cluey"><a href="work/cluey.html"><b>Cluey</b><span class="what">Find brands that share your values</span></a></li><li style="--glow:#c15315;--tint:#e4b295;--i:11" data-hover="nternow"><a href="work/nternow.html"><b>NterNow</b><span class="what">Home tours without an agent</span></a></li><li style="--glow:#15c166;--tint:#95e4ba;--i:12" data-hover="sppc-job-portal"><a href="work/sppc-job-portal.html"><b>SPPC Job Portal</b><span class="what">A network for Saudi and Pakistani professionals</span></a></li><li style="--glow:#c16f15;--tint:#e4be95;--i:13" data-hover="fearless-trails"><a href="work/fearless-trails.html"><b>Fearless Trails</b><span class="what">Road trips with the stories behind them</span></a></li><li style="--glow:#3680a1;--tint:#9ccade;--i:14" data-hover="calder-capital"><a href="work/calder-capital.html"><b>1099 COMP</b><span class="what">Contractor commissions for Calder Capital</span></a></li></ul></div></div></div><p class="note">Some screens use sample data. Map data © OpenStreetMap contributors.</p></section>
+</div></div>
+
+<section class="demos" id="demos"><h2>How some of it works</h2><section class="stack" aria-label="What I build"><div class="tabs"><div role="group" aria-label="Kind of work"><button type="button" data-act="0" aria-pressed="true">AI agents<i></i></button><button type="button" data-act="1" aria-pressed="false">Interfaces<i></i></button><button type="button" data-act="2" aria-pressed="false">APIs<i></i></button><button type="button" data-act="3" aria-pressed="false">Data<i></i></button><button type="button" data-act="4" aria-pressed="false">Tests and cloud<i></i></button></div><button type="button" class="hold" aria-label="Pause the demo"><svg class="i pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4v8M10 4v8"/></svg><svg class="i play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4l6 4-6 4z"/></svg></button></div>
+<div class="act on" style="--glow:#25b290;--tint:#95e4d1"><div class="tell"><h3>The agent asks before it spends money</h3><p>It can order company documents and ownership reports. A person still says yes to the cost.</p><p class="tools">Python, Google ADK, TypeScript</p><a class="more" href="work/tarn.html">More about Tarn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="show" aria-hidden="true"><div class="chat"><p class="me a" style="--t:0.3s">Order the ownership report for Example Trading</p><ul><li class="a " style="--t:1.1s">Found Example Trading Ltd</li><li class="a " style="--t:1.8s">Chose the ownership report</li></ul><div class="ask a" style="--t:2.5s"><b>This report costs money. Order it?</b><span class="yes">Order</span><span>Cancel</span></div><p class="bot a" style="--t:4.1s">Ordered. I’ll show the owners when it arrives.</p></div></div></div>
+<div class="act" hidden style="--glow:#89a333;--tint:#cfdf9a"><div class="tell"><h3>Approve one booking and the clash is declined</h3><p>Two neighbours want the same tent on the same weekend. Both get an answer straight away.</p><p class="tools">Next.js, TypeScript, Convex</p><a class="more" href="work/lendloop.html">More about LendLoop <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="show" aria-hidden="true"><div class="cal"><div class="lane head"><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span></div><ul><li class="a" style="--t:0.3s"><b>Nora</b><div class="lane"><i class="ok" style="grid-column:2/span 3"><span class="was">Asked</span><span class="now">Approved</span></i></div></li><li class="a" style="--t:0.6s"><b>Sam</b><div class="lane"><i class="no" style="grid-column:3/span 3"><span class="was">Asked</span><span class="now">Declined</span></i></div></li><li class="a" style="--t:0.9s"><b>Priya</b><div class="lane"><i class="same" style="grid-column:6/span 2"><span class="was">Asked</span><span class="now">Asked</span></i></div></li></ul></div></div></div>
+<div class="act" hidden style="--glow:#2a74ad;--tint:#95c2e4"><div class="tell"><h3>Change one answer and the price is checked again</h3><p>Each edit on the last page asks for a new quote, so nobody orders at an old price.</p><p class="tools">React, TypeScript, Node.js</p><a class="more" href="work/kfzonline.html">More about kfzOnline <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="show" aria-hidden="true"><div class="flow"><div class="card a" style="--t:0.3s"><span>Yearly mileage</span><b class="swap"><em>12,000 km</em><strong>15,000 km</strong></b></div><u class="a" style="--t:1.7s"></u><div class="card mid a" style="--t:2s"><span>API</span><b>New quote requested</b></div><u class="a" style="--t:2.8s"></u><div class="card a" style="--t:0.5s"><span>Price for the year</span><b class="swap late"><em>€412.30</em><strong>€438.10</strong></b></div></div></div></div>
+<div class="act" hidden style="--glow:#25b290;--tint:#95e4d1"><div class="tell"><h3>Find the people behind a company</h3><p>Company records and scanned filings are joined into one ownership tree.</p><p class="tools">MongoDB, Node.js, Google Cloud</p><a class="more" href="work/tarn.html">More about Tarn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="show" aria-hidden="true"><div class="own"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M24 50C32 50 30 26 38 26" style="--t:0.8s"/><path pathLength="1" d="M24 50C32 50 30 78 38 78" style="--t:0.8s"/><path pathLength="1" d="M62 26C70 26 68 12 76 12" style="--t:1.9s"/><path pathLength="1" d="M62 26C70 26 68 44 76 44" style="--t:1.9s"/></svg><div class="card a " style="left:0%;top:50%;--t:0.3s"><b>Example Trading</b><span>starting point</span></div><div class="card a " style="left:38%;top:26%;--t:1.3s"><b>Maple Test Group</b><span>60%, registry</span></div><div class="card a who" style="left:38%;top:78%;--t:1.5s"><b>Dana Sample</b><span>40%, registry</span></div><div class="card a who" style="left:76%;top:12%;--t:2.4s"><b>Nora Specimen</b><span>75%, scan</span></div><div class="card a who" style="left:76%;top:44%;--t:2.6s"><b>Alex Example</b><span>25%, filing</span></div></div></div></div>
+<div class="act" hidden style="--glow:#3173a6;--tint:#98c2e1"><div class="tell"><h3>Log in once, then run every test together</h3><p>The test suites used to lock each other out. One shared login fixed it.</p><p class="tools">GitHub Actions, pytest, Go</p><a class="more" href="work/wanaware.html">More about WanAware <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div><div class="show" aria-hidden="true"><div class="suites"><div class="card a" style="--t:0.3s"><b>Log in once</b><span>Shared with every suite</span></div><ul><li class="a" style="--t:1.00s;--r:1.5s"><b>Functions</b><i><s></s></i><span>Passed</span></li><li class="a" style="--t:1.12s;--r:2.1s"><b>Workers</b><i><s></s></i><span>Passed</span></li><li class="a" style="--t:1.24s;--r:1.2s"><b>Subscriptions</b><i><s></s></i><span>Passed</span></li><li class="a" style="--t:1.36s;--r:2.4s"><b>Business flows</b><i><s></s></i><span>Passed</span></li><li class="a" style="--t:1.48s;--r:1.8s"><b>Failed messages</b><i><s></s></i><span>Passed</span></li></ul></div></div></div></section></section>
+
+<section class="write" id="writing" data-keys=""><div><h2>Things I’ve written</h2><ul><li class="on"><a href="writing/ssr-vite-react.html"><h3>A Guide to Server-Side Rendering (SSR) with Vite and React.js</h3><p>How to send a finished page from the server first, then let React take over in the browser.</p><p class="w">5 August 2024</p></a></li></ul></div><div class="peek" aria-hidden="true"><div class="on"><pre><code>&lt;!doctype html>
+<span class="t">&lt;html</span> lang=<span class="s">&quot;en&quot;</span>>
+  <span class="t">&lt;head</span>>
+    <span class="t">&lt;meta</span> charset=<span class="s">&quot;UTF-8&quot;</span> <span class="t">/></span>
+    <span class="t">&lt;link</span> rel=<span class="s">&quot;icon&quot;</span> type=<span class="s">&quot;image/svg+xml&quot;</span> href=<span class="s">&quot;./vite.svg&quot;</span> <span class="t">/></span>
+    <span class="t">&lt;meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span> <span class="t">/></span>
+    <span class="t">&lt;title</span>>Vite + React + TS<span class="t">&lt;/title</span>>
+  <span class="t">&lt;/head</span>>
+  <span class="t">&lt;body</span>>
+    <span class="t">&lt;div</span> id=<span class="s">&quot;root&quot;</span>><span class="c">&lt;!--not rendered--></span><span class="t">&lt;/div</span>>
+    <span class="t">&lt;script</span> type=<span class="s">&quot;module&quot;</span> src=<span class="s">&quot;./src/ClientApp.jsx&quot;</span>><span class="t">&lt;/script</span>>
+  <span class="t">&lt;/body</span>>
+<span class="t">&lt;/html</span>></code></pre></div></div></section>
+
+<section class="end" id="contact" data-keys=""><div><h2>Get in touch</h2><p>Have a question, or something you’d like built? Write to me.</p><a class="mail" href="mailto:arsxlanali@gmail.com">arsxlanali@gmail.com</a></div>
+<form class="form" method="post" action="mailto:arsxlanali@gmail.com" data-mail="arsxlanali@gmail.com"><label>Your name<input name="name" autocomplete="name" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button class="btn">Write the email</button><p class="note" role="status">This opens your email app with the message filled in.</p></form></section>
+<script>window.PAD_KEYS=[{"slug":"tarn","name":"Tarn","hook":"Can you trust this company?","glow":"#22b98a","tint":"#22b98a","wash":"#25b290"},{"slug":"wanaware","name":"WanAware","hook":"Everything you run, in one list.","glow":"#3d9be0","tint":"#3d9be0","wash":"#3173a6"},{"slug":"kscope","name":"Kscope","hook":"What’s at risk in your cloud?","glow":"#ff7a2f","tint":"#ff7a2f","wash":"#c15c15"},{"slug":"lendloop","name":"LendLoop","hook":"One drill. Forty houses.","glow":"#b5d83c","tint":"#b5d83c","wash":"#89a333"},{"slug":"insurance-online","name":"Insurance-Online","hook":"Health cover, bought online.","glow":"#2fce7c","tint":"#2fce7c","wash":"#1bbc6f"},{"slug":"kien","name":"KIEN","hook":"You are the destination","glow":"#e3ff00","tint":"#e3ff00","wash":"#aec115"},{"slug":"levelnine-gpt","name":"LevelNine GPT","hook":"Which dental plan covers cleanings?","glow":"#8fc43f","tint":"#8fc43f","wash":"#6da136"},{"slug":"the-life-script","name":"The Life Script","hook":"Your life story, in a real book.","glow":"#2bc4ad","tint":"#2bc4ad","wash":"#29ad96"},{"slug":"kfzonline","name":"kfzOnline","hook":"Which car insurance is worth it?","glow":"#4c83ff","tint":"#4c83ff","wash":"#2a74ad"},{"slug":"adeptflows","name":"AdeptFlows","hook":"Ask a question. Get a flowchart.","glow":"#5aa2ff","tint":"#5aa2ff","wash":"#1577c1"},{"slug":"cluey","name":"Cluey","hook":"What do your brands stand for?","glow":"#35b08f","tint":"#35b08f","wash":"#36a188"},{"slug":"nternow","name":"NterNow","hook":"Buyers tour homes on their own.","glow":"#ff6128","tint":"#ff6128","wash":"#c15315"},{"slug":"sppc-job-portal","name":"SPPC Job Portal","hook":"Find work, events and people.","glow":"#1fd06a","tint":"#1fd06a","wash":"#15c166"},{"slug":"fearless-trails","name":"Fearless Trails","hook":"If these roads could talk","glow":"#ffae52","tint":"#ffae52","wash":"#c16f15"},{"slug":"calder-capital","name":"1099 COMP","hook":"Who gets paid, and how much?","glow":"#6fb6d6","tint":"#6fb6d6","wash":"#3680a1"}]</script><script src="pad.js" defer></script>
+<footer class="foot"><p>Arslan Ali, Lahore, Pakistan</p><nav aria-label="Contact links"><a href="mailto:arsxlanali@gmail.com">Email</a><a href="https://www.linkedin.com/in/arsxlanali">LinkedIn</a><a href="https://github.com/arsxlanali">GitHub</a><a href="https://dev.to/arsxlanali">DEV</a></nav></footer><script src="app.js"></script></body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Guide to Server-Side Rendering (SSR) with Vite and React.js by Arslan Ali</title><meta name="description" content="How to send a finished page from the server first, then let React take over in the browser."><meta name="theme-color" content="#0b0c0b">
+<link rel="icon" href="../icon.svg"><link rel="preload" href="../fonts/geologica.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../style.css"><script>document.documentElement.classList.add('js')</script></head>
+<body class="post" style="--glow:#3173a6;--tint:#98c2e1"><a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><a class="me" href="../index.html">Arslan Ali</a><nav aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#work">Projects</a><a href="../index.html#writing">Writing</a><a href="../index.html#contact">Contact</a></nav></header><div class="intro"><h1>A Guide to Server-Side Rendering (SSR) with Vite and React.js</h1><p class="tag">How to send a finished page from the server first, then let React take over in the browser.</p><p class="w">5 August 2024. Also on <a href="https://dev.to/arsxlanali/a-guide-to-server-side-rendering-ssr-with-vite-and-reactjs-l9l">DEV</a>.</p></div>
+<main id="main" class="read"><nav class="toc" aria-label="In this article"><a href="#the-concept-of-server-side-rendering">The Concept of Server-Side Rendering</a><a href="#balancing-performance-metrics">Balancing Performance Metrics</a><a href="#setting-up-ssr-in-vite-and-react-js">Setting Up SSR in Vite and React.js</a><a href="#1-create-a-clientapp-component" class="sub">1. Create a ClientApp Component</a><a href="#2-update-index-html" class="sub">2. Update index.html</a><a href="#3-create-a-serverapp-component" class="sub">3. Create a ServerApp Component</a><a href="#4-set-up-the-build-scripts" class="sub">4. Set Up the Build Scripts</a><a href="#5-configure-the-node-server" class="sub">5. Configure the Node Server</a><a href="#conclusion">Conclusion</a></nav><article><p>Let’s dive deeper into the concept of server-side rendering (SSR) and how it can enhance the user experience of your web application.</p>
+<h2 id="the-concept-of-server-side-rendering">The Concept of Server-Side Rendering</h2>
+<p>When a user visits your website, they typically receive bare HTML initially, which then triggers the loading of additional assets like JavaScript (e.g., App.js) and CSS (e.g., style.css). This traditional approach, often referred to as client-side rendering, means that the user must wait for these resources to download and execute before seeing any meaningful content. This delay can lead to a suboptimal user experience, especially for users on slow connections or devices.</p>
+<p><strong>Server-side rendering</strong> addresses this issue by sending the user a fully rendered HTML page in response to their initial request. This pre-rendered HTML includes the complete markup, allowing the user to see the content immediately without waiting for JavaScript to load and execute.</p>
+<p>The key benefits of SSR include:</p>
+<ul><li><strong>Reduced Time to Largest Contentful Paint (LCP)</strong>: The user sees the content much faster because the server sends a complete HTML document.</li><li><strong>Improved SEO</strong>: Search engines can index your content more effectively since the content is readily available in HTML.</li><li><strong>Better Initial User Experience</strong>: Users can start reading and interacting with the content sooner, leading to higher engagement rates.</li></ul>
+<h2 id="balancing-performance-metrics">Balancing Performance Metrics</h2>
+<p>While SSR can reduce the <strong>LCP</strong>, it might increase the time of <strong>Interaction to Next Paint (INP)</strong>. This is the time it takes for the user to interact with the page after it has loaded. The goal is to ensure that by the time the user decides to interact with the site, such as clicking a button, the necessary JavaScript has loaded in the background, making the interaction smooth and seamless.</p>
+<p>A poor implementation of SSR can lead to a scenario where the user sees content but can't interact with it because the JavaScript hasn’t loaded yet. This can be more frustrating than waiting for the entire page to load initially. Therefore, it's crucial to continuously monitor and measure performance metrics to ensure that SSR is genuinely improving the user experience.</p>
+<h2 id="setting-up-ssr-in-vite-and-react-js">Setting Up SSR in Vite and React.js</h2>
+<p>We'll break this down into a few steps:</p>
+<ol><li>Create a ClientApp Component</li><li>Update index.html</li><li>Create a ServerApp Component</li><li>Set Up the Build Scripts</li><li>Configure the Node Server</li></ol>
+<h3 id="1-create-a-clientapp-component">1. Create a ClientApp Component</h3>
+<p>We'll start by creating a <code>ClientApp.jsx</code> file, which will handle all the browser-specific functionality.</p>
+<figure class="code"><figcaption><span>ClientApp.jsx</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> { hydrateRoot } <span class="k">from</span> <span class="s">'react-dom/client'</span>;
+<span class="k">import</span> { BrowserRouter } <span class="k">from</span> <span class="s">'react-router-dom'</span>;
+<span class="k">import</span> App <span class="k">from</span> <span class="s">'./App'</span>;</code></pre></figure>
+<p>Here, we import hydrateRoot from <code>react-dom/client</code>, <code>BrowserRouter</code> from <code>react-router-dom</code>, and our main App component.</p>
+<figure class="code"><figcaption><span>ClientApp.jsx</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code><span class="c">// Hydrate the root element with our app</span>
+hydrateRoot(document.getElementById(<span class="s">'root'</span>), 
+  <span class="t">&lt;BrowserRouter</span>>
+    <span class="t">&lt;App</span> <span class="t">/></span>
+  <span class="t">&lt;/BrowserRouter</span>>
+);</code></pre></figure>
+<p>We use <code>hydrateRoot</code> to render our app on the client side, specifying the root element and wrapping our App with <code>BrowserRouter</code>. This setup ensures all browser-specific code stays here.</p>
+<p>Next, we need to modify our App.jsx.</p>
+<figure class="code"><figcaption><span>App.jsx</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> React <span class="k">from</span> <span class="s">'react'</span>;
+
+<span class="c">// Exporting the App component</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;div</span>>
+      <span class="t">&lt;h1</span>>Welcome to My SSR React App!<span class="t">&lt;/h1</span>>
+    <span class="t">&lt;/div</span>>
+  );
+}</code></pre></figure>
+<p>Here, we keep our App component simple for demonstration purposes. We export it so it can be used in both client and server environments.</p>
+<h3 id="2-update-index-html">2. Update index.html</h3>
+<p>Next, we need to update index.html to load <code>ClientApp.jsx</code> instead of <code>App.jsx</code> and also add the parsing token to split the HTML file in the server, so we can stream the content in the <code>root</code> div.</p>
+<figure class="code"><figcaption><span>index.html</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>&lt;!doctype html>
+<span class="t">&lt;html</span> lang=<span class="s">&quot;en&quot;</span>>
+  <span class="t">&lt;head</span>>
+    <span class="t">&lt;meta</span> charset=<span class="s">&quot;UTF-8&quot;</span> <span class="t">/></span>
+    <span class="t">&lt;link</span> rel=<span class="s">&quot;icon&quot;</span> type=<span class="s">&quot;image/svg+xml&quot;</span> href=<span class="s">&quot;./vite.svg&quot;</span> <span class="t">/></span>
+    <span class="t">&lt;meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span> <span class="t">/></span>
+    <span class="t">&lt;title</span>>Vite + React + TS<span class="t">&lt;/title</span>>
+  <span class="t">&lt;/head</span>>
+  <span class="t">&lt;body</span>>
+    <span class="t">&lt;div</span> id=<span class="s">&quot;root&quot;</span>><span class="c">&lt;!--not rendered--></span><span class="t">&lt;/div</span>>
+    <span class="t">&lt;script</span> type=<span class="s">&quot;module&quot;</span> src=<span class="s">&quot;./src/ClientApp.jsx&quot;</span>><span class="t">&lt;/script</span>>
+  <span class="t">&lt;/body</span>>
+<span class="t">&lt;/html</span>></code></pre></figure>
+<h3 id="3-create-a-serverapp-component">3. Create a ServerApp Component</h3>
+<p>Now, let's create a <code>ServerApp.jsx</code> file to handle the server-side rendering logic.</p>
+<figure class="code"><figcaption><span>ServerApp.jsx</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> { renderToPipeableStream } <span class="k">from</span> <span class="s">'react-dom/server'</span>;
+<span class="k">import</span> { StaticRouter } <span class="k">from</span> <span class="s">'react-router-dom/server'</span>;
+<span class="k">import</span> App <span class="k">from</span> <span class="s">'./App'</span>;
+
+<span class="c">// Export a function to render the app</span>
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> render(url, opts) {
+  <span class="c">// Create a stream for server-side rendering</span>
+  <span class="k">const</span> stream = renderToPipeableStream(
+    <span class="t">&lt;StaticRouter</span> location={url}>
+      <span class="t">&lt;App</span> <span class="t">/></span>
+    <span class="t">&lt;/StaticRouter</span>>,
+    opts
+  );
+
+  <span class="k">return</span> stream;
+}</code></pre></figure>
+<h3 id="4-set-up-the-build-scripts">4. Set Up the Build Scripts</h3>
+<p>We'll need to update our build scripts in <code>package.json</code> to build both the client and server bundles.</p>
+<figure class="code"><figcaption><span>package.json</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>{
+  <span class="s">&quot;scripts&quot;</span>: {
+    <span class="s">&quot;build:client&quot;</span>: <span class="s">&quot;tsc vite build --outDir ../dist/client&quot;</span>,
+    <span class="s">&quot;build:server&quot;</span>: <span class="s">&quot;tsc vite build --outDir ../dist/server --ssr ServerApp.jsx&quot;</span>,
+    <span class="s">&quot;build&quot;</span>: <span class="s">&quot;npm run build:client &amp;&amp; npm run build:server&quot;</span>,
+    <span class="s">&quot;start&quot;</span>: <span class="s">&quot;node server.js&quot;</span>
+  },
+  <span class="s">&quot;type&quot;</span>: <span class="s">&quot;module&quot;</span>
+}</code></pre></figure>
+<p>Here, we define separate build scripts for the client and server. The <code>build:client</code> script builds the client bundle, while the <code>build:server</code> script builds the server bundle using <code>ServerApp.jsx</code>. The build script runs both build steps, and the start script runs the server using <code>server.js</code> (which will be created in the next step).</p>
+<p><strong>∴</strong> Remove <code>tsc</code> from the client and server build if you are not using TypeScript.</p>
+<h3 id="5-configure-the-node-server">5. Configure the Node Server</h3>
+<p>Finally, let's configure our Node server in <code>server.js</code>.</p>
+<figure class="code"><figcaption><span>server.js</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">import</span> fs <span class="k">from</span> <span class="s">'fs'</span>;
+<span class="k">import</span> path <span class="k">from</span> <span class="s">'path'</span>;
+<span class="k">import</span> { fileURLToPath } <span class="k">from</span> <span class="s">'url'</span>;
+<span class="k">import</span> renderApp <span class="k">from</span> <span class="s">'./dist/server/ServerApp.js'</span>;
+
+<span class="k">const</span> __dirname = path.dirname(fileURLToPath(<span class="k">import</span>.meta.url));
+<span class="k">const</span> PORT = process.env.PORT || 3001;
+
+<span class="c">// Read the built HTML file</span>
+<span class="k">const</span> html = fs.readFileSync(path.resolve(__dirname, <span class="s">'./dist/client/index.html'</span>)).toString();
+<span class="k">const</span> [head, tail] = html.split(<span class="s">'&lt;!--not rendered-->'</span>);
+
+<span class="k">const</span> app = express();
+
+<span class="c">// Serve static assets</span>
+app.use(<span class="s">'/assets'</span>, express.static(path.resolve(__dirname, <span class="s">'./dist/client/assets'</span>)));
+
+<span class="c">// Handle all other routes with server-side rendering</span>
+app.use((req, res) => {
+  res.write(head);
+
+  <span class="k">const</span> stream = renderApp(req.url, {
+    onShellReady() {
+      stream.pipe(res);
+    },
+    onShellError(err) {
+      console.error(err);
+      res.status(500).send(<span class="s">'Internal Server Error'</span>);
+    },
+    onAllReady() {
+      res.write(tail);
+      res.end();
+    },
+    onError(err) {
+      console.error(err);
+    }
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(<span class="s">`Listening on http://localhost:${PORT}`</span>);
+});</code></pre></figure>
+<p>In this file, we set up an Express server to handle static assets and server-side rendering. We read the built <code>index.html</code> file and split it into <code>head</code> and <code>tail</code> parts. When a request is made, we immediately send the <code>head</code> part, then pipe the stream from renderApp to the response, and finally send the <code>tail</code> part once the stream is complete.</p>
+<p>By following these steps, we enable server-side rendering in our React application, providing a faster and more responsive user experience. The client receives a fully rendered page initially, and the JavaScript loads in the background, making the app interactive.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>By implementing <strong>server-side rendering (SSR)</strong> in our React application, we can significantly improve the initial load time and provide a better user experience. The steps involved include creating separate components for client and server rendering, updating our build scripts, and configuring an <strong>Express</strong> server to handle SSR. This setup ensures that users receive a fully rendered HTML page on the first request, while JavaScript loads in the background, making the application interactive seamlessly. This approach not only enhances the perceived performance but also provides a robust foundation for building performant and scalable React applications.</p></article></main>
+
+<footer class="foot"><p>Arslan Ali, Lahore, Pakistan</p><nav aria-label="Contact links"><a href="mailto:arsxlanali@gmail.com">Email</a><a href="https://www.linkedin.com/in/arsxlanali">LinkedIn</a><a href="https://github.com/arsxlanali">GitHub</a><a href="https://dev.to/arsxlanali">DEV</a></nav></footer><script src="../app.js"></script></body></html>
