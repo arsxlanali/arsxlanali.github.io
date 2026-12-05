@@ -59,6 +59,14 @@
     var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); pio.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px -12% 0px' }); $$('.built .screen').forEach(function (p) { pio.observe(p); });
   }
 
+  /* ---- The pad's hint shows only next to the opening */
+  var hi = $('.hi'), padBox = $('.pad');
+  if (hi && padBox) new IntersectionObserver(function (es) { padBox.classList.toggle('near', es[0].isIntersecting); }, { threshold: .25 }).observe(hi);
+
+  /* ---- Article contents: mark the section being read */
+  var toc = $$('.toc a');
+  if (toc.length) { var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) toc.forEach(function (a) { var on = a.hash === '#' + e.target.id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }); }, { rootMargin: '-20% 0px -70% 0px' }); $$('.read article h2[id], .read article h3[id]').forEach(function (h) { tio.observe(h); }); }
+
   /* ---- Videos play only in view, and stay paused once someone pauses them */
   var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = $('video', e.target); if (e.isIntersecting && !v.held && !still.matches) v.play().catch(function () {}); else v.pause(); }); }, { threshold: .35 });
   $$('.screen').forEach(function (s) {
